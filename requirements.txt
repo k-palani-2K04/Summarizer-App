@@ -1,4 +1,5 @@
 PyPDF2
+pypdf
 flask
 transformers
 torch
