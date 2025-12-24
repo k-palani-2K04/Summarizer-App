@@ -4,20 +4,4 @@ pip install -r requirements.txt
 3. Now it generates a link you can click on it it will open in your browser.
 4. There you can upload only pdf file(It should contain raw content, maximum 5 pages for quick summarization purpose).
 5. Then click Summarize you will receive you Summary after few minutes(possibly 3-8 minutes).
-6. After sometime you will receive your summary. .download-btn {
-    margin-top: 15px;
-    padding: 12px;
-    font-size: 15px;
-    font-weight: bold;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
-    color: white;
-    background: linear-gradient(135deg, #28a745, #218838);
-    transition: all 0.25s ease;
-}
-
-.download-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-}
+6. After sometime you will receive your summary.
