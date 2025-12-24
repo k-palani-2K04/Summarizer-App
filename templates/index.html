@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PDF Summarizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- jsPDF CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        function showLoading() {
+            const btn = document.getElementById("submitBtn");
+            btn.disabled = true;
+            btn.innerText = "Summarizing...";
+        }
+
+        function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            const text = document.getElementById("summaryText").value;
+
+            const marginLeft = 15;
+            const marginTop = 20;
+            const maxWidth = 180;
+
+            doc.setFont("Times", "Normal");
+            doc.setFontSize(12);
+
+            const lines = doc.splitTextToSize(text, maxWidth);
+            doc.text(lines, marginLeft, marginTop);
+
+            doc.save("summary.pdf");
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 PDF Summarizer</h1>
+        <p class="subtitle">Upload a PDF and get a concise summary</p>
+
+        <form method="POST" enctype="multipart/form-data" onsubmit="showLoading()">
+            <input type="file" name="pdf_file" accept=".pdf" required>
+            <button type="submit" id="submitBtn">Summarize</button>
+        </form>
+
+        {% if summary %}
+            <h2>Summary</h2>
+            <textarea id="summaryText" readonly>{{ summary }}</textarea>
+
+            <button class="download-btn" onclick="downloadPDF()">
+                ⬇ Download as PDF
+            </button>
+        {% endif %}
+    </div>
+</body>
+</html>
